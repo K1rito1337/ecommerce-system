@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce Management</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><h1>E-Commerce System</h1><p class="sub">Manage customers, employees, products and orders</p></div><span id="api-status" class="status">Checking API…</span></header>
+<nav>
+  <button class="tab active" data-tab="customers">Customers</button><button class="tab" data-tab="employees">Employees</button><button class="tab" data-tab="products">Products</button><button class="tab" data-tab="orders">Orders</button>
+</nav>
+<main>
+  <section id="customers" class="panel active">
+    <div class="section-head"><div><h2>Customers</h2><p>Customer information and contact details</p></div></div>
+    <form id="customer-form" class="form-grid">
+      <input name="name" placeholder="Full name" required><input name="email" type="email" placeholder="Email" required>
+      <input name="phone" placeholder="Phone"><input name="city" placeholder="City">
+      <button class="primary" type="submit">Add customer</button>
+    </form><div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>City</th><th></th></tr></thead><tbody id="customers-body"></tbody></table></div>
+  </section>
+  <section id="employees" class="panel">
+    <div class="section-head"><div><h2>Employees</h2><p>Employee records and assigned roles</p></div></div>
+    <form id="employee-form" class="form-grid">
+      <input name="name" placeholder="Full name" required><input name="email" type="email" placeholder="Email" required>
+      <input name="role" placeholder="Role (e.g. Manager)" required><button class="primary" type="submit">Add employee</button>
+    </form><div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th></th></tr></thead><tbody id="employees-body"></tbody></table></div>
+  </section>
+  <section id="products" class="panel">
+    <div class="section-head"><div><h2>Products</h2><p>Product catalogue, prices and inventory</p></div></div>
+    <form id="product-form" class="form-grid">
+      <input name="name" placeholder="Product name" required><input name="description" placeholder="Description">
+      <input name="price" type="number" min="0" step="0.01" placeholder="Price" required><input name="stock" type="number" min="0" step="1" placeholder="Stock quantity" required>
+      <button class="primary" type="submit">Add product</button>
+    </form><div class="table-wrap"><table><thead><tr><th>ID</th><th>Product</th><th>Description</th><th>Price</th><th>In stock</th><th></th></tr></thead><tbody id="products-body"></tbody></table></div>
+  </section>
+  <section id="orders" class="panel">
+    <div class="section-head"><div><h2>Orders</h2><p>Create orders and calculate totals from current product prices</p></div></div>
+    <form id="order-form" class="order-form">
+      <label>Customer<select name="customer_id" id="order-customer" required></select></label>
+      <label>Employee (optional)<select name="employee_id" id="order-employee"><option value="">No employee assigned</option></select></label>
+      <div id="order-lines"></div>
+      <button type="button" id="add-order-line" class="secondary">+ Add product</button>
+      <button class="primary" type="submit">Place order</button>
+    </form>
+    <div class="table-wrap"><table><thead><tr><th>ID</th><th>Customer</th><th>Employee</th><th>Total</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody id="orders-body"></tbody></table></div>
+    <pre id="order-details" class="details" hidden></pre>
+  </section>
+  <p id="message" role="status"></p>
+</main>
+<script src="script.js"></script>
+</body></html>

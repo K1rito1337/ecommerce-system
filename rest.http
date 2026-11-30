@@ -1,0 +1,51 @@
+### Health check
+GET http://localhost:3000/api/health
+
+### Customers
+GET http://localhost:3000/api/customers
+GET http://localhost:3000/api/customers/1
+
+POST http://localhost:3000/api/customers
+Content-Type: application/json
+
+{"name":"Bruce Wayne","email":"bruce@example.com","phone":"555-0101","city":"Petropavl"}
+
+PUT http://localhost:3000/api/customers/1
+Content-Type: application/json
+
+{"name":"Jane Doe","email":"jane@example.com","phone":"555-0102","city":"Astana"}
+
+PATCH http://localhost:3000/api/customers/1
+Content-Type: application/json
+
+{"city":"Almaty"}
+
+DELETE http://localhost:3000/api/customers/1
+
+### Employees
+GET http://localhost:3000/api/employees
+POST http://localhost:3000/api/employees
+Content-Type: application/json
+
+{"name":"Alex Smith","email":"alex@example.com","role":"Manager"}
+
+### Products
+GET http://localhost:3000/api/products
+POST http://localhost:3000/api/products
+Content-Type: application/json
+
+{"name":"Wireless Mouse","description":"Bluetooth mouse","price":8500,"stock":20}
+
+PATCH http://localhost:3000/api/products/1/stock
+Content-Type: application/json
+
+{"stock":15}
+
+### Orders
+GET http://localhost:3000/api/orders
+POST http://localhost:3000/api/orders
+Content-Type: application/json
+
+{"customer_id":1,"employee_id":1,"items":[{"product_id":1,"quantity":2},{"product_id":2,"quantity":1}]}
+
+GET http://localhost:3000/api/orders/1

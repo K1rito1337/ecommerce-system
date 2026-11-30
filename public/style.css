@@ -1,0 +1,277 @@
+
+/* Общие настройки */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f6fb;
+    color: #172033;
+    font-family: Inter, Segoe UI, Arial, sans-serif;
+}
+
+/* Верхняя часть сайта */
+header {
+    padding: 34px max(5vw, 24px);
+    background: #172b4d;
+    color: white;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #9eb5dc;
+    margin: 0 0 8px;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 0;
+}
+
+.sub {
+    color: #c6d3e8;
+    margin: 8px 0 0;
+}
+
+.status {
+    border: 1px solid #5c769d;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* Навигация между разделами */
+nav {
+    display: flex;
+    gap: 8px;
+    padding: 14px max(5vw, 24px);
+    background: white;
+    border-bottom: 1px solid #e2e7f0;
+    overflow: auto;
+}
+
+.tab {
+    border: 0;
+    background: transparent;
+    padding: 11px 17px;
+    border-radius: 8px;
+    color: #53617a;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.tab.active {
+    background: #e9effa;
+    color: #1b4d91;
+}
+
+/* Основная область сайта */
+main {
+    max-width: 1200px;
+    margin: 28px auto;
+    padding: 0 22px;
+}
+
+/* Панели разделов */
+.panel {
+    display: none;
+    background: white;
+    padding: 26px;
+    border: 1px solid #e4e9f2;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px #263b5b0a;
+}
+
+.panel.active {
+    display: block;
+}
+
+/* Заголовки разделов */
+.section-head h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.section-head p {
+    color: #718096;
+    margin: 6px 0 20px;
+}
+
+/* Сетка форм */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+/* Поля ввода и списки */
+input,
+select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d8dfeb;
+    border-radius: 8px;
+    background: #fff;
+    font: inherit;
+    color: #172033;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Кнопки */
+.primary,
+.secondary {
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-weight: 600;
+}
+
+.primary {
+    background: #2459a6;
+    color: white;
+}
+
+.primary:hover {
+    background: #194782;
+}
+
+.secondary {
+    background: #edf2fa;
+    color: #2459a6;
+}
+
+/* Таблицы */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 13px 11px;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 14px;
+}
+
+th {
+    color: #6a7890;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+td {
+    color: #27364d;
+}
+
+/* Кнопки удаления и небольшие кнопки */
+.delete,
+.small {
+    border: 0;
+    background: #fff0f0;
+    color: #b83232;
+    padding: 7px 10px;
+    border-radius: 6px;
+}
+
+.small {
+    background: #edf2fa;
+    color: #2459a6;
+}
+
+/* Форма создания заказа */
+.order-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.order-form label {
+    font-size: 13px;
+    color: #65738b;
+}
+
+.order-form select {
+    display: block;
+    margin-top: 6px;
+}
+
+.order-form #order-lines {
+    grid-column: 1 / -1;
+}
+
+/* Строки товаров в заказе */
+.order-line {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+/* Кнопки внутри формы заказа */
+.order-form > .primary,
+.order-form > .secondary {
+    justify-self: start;
+}
+
+/* Блок с подробной информацией */
+.details {
+    background: #f5f7fb;
+    padding: 16px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+}
+
+/* Сообщения пользователю */
+#message {
+    min-height: 22px;
+    color: #2459a6;
+    font-size: 14px;
+}
+
+/* Нижняя часть сайта */
+footer {
+    text-align: center;
+    color: #8a95a8;
+    padding: 24px;
+    font-size: 12px;
+}
+
+/* Адаптация для телефонов */
+@media (max-width: 650px) {
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .order-form {
+        grid-template-columns: 1fr;
+    }
+
+    .order-line {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .order-line button {
+        grid-column: 1 / -1;
+    }
+}
